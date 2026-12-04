@@ -2,13 +2,11 @@
 
 [简体中文](README_CN.md)
 
-**Technical stack** · MATLAB, ultrasonic waveform processing
-
-## Project Overview
-
 Compare ultrasonic guided-wave measurements across loading and unloading conditions.
 
-## System Architecture
+**Technical stack** · MATLAB, ultrasonic waveform processing
+
+## System architecture
 
 ```mermaid
 flowchart LR
@@ -19,35 +17,28 @@ flowchart LR
     A --> B --> C --> D
 ```
 
+## Guided-wave amplitude comparison
 
-## Mathematical Modeling
+After removing DC offset, the scripts compare both raw peak-to-peak output and output/input amplitude. Subtracting a constant baseline leaves peak-to-peak span unchanged. Interpreting a change in amplitude ratio requires a comparable excitation measurement.
 
 $$
-v_c(t)=v(t)-\overline v,\qquad A_{pp}=\max_t v_c(t)-\min_t v_c(t)
+R_{\mathrm{pp}}=\frac{\max v_{\mathrm{out}}-\min v_{\mathrm{out}}}{\max v_{\mathrm{in}}-\min v_{\mathrm{in}}}
 $$
 
-## Algorithms and Implementation
+## Existing results and validation boundary
 
-The scripts remove DC offset, convert units, stack waveforms and extract peak-to-peak features. A separate script includes baseline correction and moving averaging.
+The existing data reproduced stacked loading traces and a loading/unloading amplitude comparison. Recorded unloading input amplitude changed by about two orders of magnitude across groups. The normalized trends therefore require excitation and gain checks before physical interpretation.
 
-## Experimental or Simulation Results
+## How to run
 
-Historical waveforms cover 16 loading/unloading files. Torque labels are those used in the original scripts. Detection accuracy and instrument calibration remain unverified.
+**Public reference implementation (this release)**
 
-The replay regenerated stacked traces and peak-to-peak comparisons. The recorded input-channel amplitude changes by roughly two orders of magnitude across unloading files, so normalized values require a check of excitation and channel scaling.
+Python 3.8+ standard library. Run `python examples/amplitude_reference.py`. With unchanged synthetic output and a 100× input scaling, the ratio changes from 0.6 to 0.006.
 
-## Repository Structure
+The reference uses generic parameters or synthetic inputs. The archived results were generated from their respective historical projects.
 
-This public edition includes bilingual technical notes and a system diagram. The setup section describes the historical engineering environment and entry points.
+![Synthetic reference example](figures/synthetic-normalization-sensitivity.png)
 
-## Installation and Usage
+## Evidence and provenance
 
-MATLAB. Run analysis_script.m from a scratch directory containing its expected CSV inputs. Other scripts provide waveform views.
-
-## References and Attribution
-
-analysis_script.m, draw_stacked.m, loading and unloading CSVs and the CFRP course/research report.
-
-Unpublished laboratory data, report, figures and contributor roles require explicit lab and coauthor approval.
-
-Redistribution of source artifacts is subject to their respective owners' permission.
+Sources: waveform CSVs and the original feature and trace-stacking scripts. Experimental figures and waveforms remain local.
