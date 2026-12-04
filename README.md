@@ -2,6 +2,8 @@
 
 [简体中文](README_CN.md)
 
+**Technical stack** · MATLAB, ultrasonic waveform processing
+
 ## Project Overview
 
 Compare ultrasonic guided-wave measurements across loading and unloading conditions.
@@ -36,7 +38,7 @@ The replay regenerated stacked traces and peak-to-peak comparisons. The recorded
 
 ## Repository Structure
 
-This entry contains the English and Chinese technical summaries. The corresponding local evidence package holds the supporting files and replay artifacts where available.
+This public edition includes bilingual technical notes and a system diagram. The setup section describes the historical engineering environment and entry points.
 
 ## Installation and Usage
 
